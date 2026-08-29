@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="LinuxWiki — Ensiklopedia tentang Linux dan Open Source. Pelajari sejarah, distribusi, filosofi, dan fakta menarik tentang sistem operasi open source terpopuler di dunia." />
+  <title>Linux — LinuxWiki Ensiklopedia Teknologi</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+
+<body>
+
+  <!-- ========== HEADER & NAV ========== -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="nav-brand">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Tux.svg/250px-Tux.svg.png" alt="Logo Tux"
+            class="brand-icon" />
+          LinuxWiki
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#sejarah">Sejarah</a></li>
+          <li><a href="#distribusi">Distribusi</a></li>
+          <li><a href="#open-source">Open Source</a></li>
+          <li><a href="#fakta">Fakta</a></li>
+          <li><a href="https://www.dicoding.com/users/haksya" target="_blank" rel="noopener">Profil Dicoding</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== WIKI TITLE ========== -->
+  <section class="wiki-title-header">
+    <div class="container">
+      <h1>Linux</h1>
+      <p class="wiki-subtitle">Dari artikel LinuxWiki, ensiklopedia teknologi bebas.</p>
+    </div>
+  </section>
+
+  <!-- ========== MAIN ========== -->
+  <main class="container">
+
+    <!-- ===== div#content wrapping article ===== -->
+    <div id="content">
+      <article>
+
+        <!-- Intro paragraph -->
+        <div class="section-block reveal">
+          <p>
+            <strong>Linux</strong> (dibaca ˈlɪnʊks/ LIN-uuks) merupakan kumpulan sistem operasi yang mengadopsi filosofi
+            <em>open source</em> dengan arsitektur mirip Unix, dibangun di atas <strong>kernel Linux</strong>,
+            sebuah kernel OS yang pertama kali diperkenalkan oleh
+            <a href="https://id.wikipedia.org/wiki/Linus_Torvalds" target="_blank" rel="noopener">Linus Torvalds</a>
+            pada 17 September 1991. Secara umum, Linux didistribusikan melalui berbagai
+            <strong>distribusi Linux</strong> (distro), yang memadukan kernel dengan berbagai pustaka,
+            tools sistem, dan utilitas pendukung, seringkali dilengkapi dengan paket management system.
+          </p>
+          <p>
+            Saat ini, Linux telah menjadi sistem operasi yang paling banyak digunakan di dunia,
+            mentenagai lebih dari 90% server internet, seluruh 500 superkomputer tercepat,
+            serta miliaran perangkat Android. Linux merupakan salah satu contoh paling sukses
+            dari proyek <a href="#open-source">perangkat lunak bebas dan open source</a>.
+          </p>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc" id="toc">
+          <p class="toc-title">Daftar Isi</p>
+          <ol>
+            <li><a href="#sejarah">Sejarah</a></li>
+            <li><a href="#distribusi">Distribusi Linux</a></li>
+            <li><a href="#open-source">Filosofi Open Source</a></li>
+            <li><a href="#fakta">Fakta Menarik</a></li>
+          </ol>
+        </div>
+
+        <!-- Section 1: Sejarah -->
+        <div class="section-block reveal" id="sejarah">
+          <h2>Sejarah</h2>
+          <div class="media-layout">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Linus_Torvalds.jpeg"
+              alt="Linus Torvalds, pencipta kernel Linux" class="inline-img" />
+            <div class="media-copy">
+              <p>
+                Tahun 1991 menandai dimulainya perjalanan <strong>Linus Torvalds</strong>, seorang pelajar program studi
+                ilmu komputer di Universitas Helsinki (Finlandia), yang memutuskan untuk mengembangkan sebuah kernel OS
+                sebagai project personal di waktu luangnya. Inspirasi utamanya bersumber dari <strong>MINIX</strong>, sistem operasi
+                berukuran kecil dengan desain Unix yang diciptakan Andrew S. Tanenbaum dengan tujuan untuk mendukung pembelajaran akademis.
+              </p>
+              <p>
+                Pada 25 Agustus 1991, Linus menyebarkan pengumuman pertama di forum diskusi
+                <em>comp.os.minix</em> yang menandai peluncuran proyek tersebut:
+              </p>
+            </div>
+          </div>
+          <blockquote class="quote-block">
+            "Hello everybody out there using minix — I'm doing a (free) operating system
+            (just a hobby, won't be big and professional like gnu) for 386(486) AT clones."
+          </blockquote>
+          <p>
+            Rilis awal kernel Linux bernomor 0.01 muncul di bulan September 1991, mencakup kurang lebih 10.000 baris
+            kode program. Di fase pertamanya, Linus menerapkan lisensi khusus yang melarang eksploitasi komersial.
+            Namun keputusan bersejarah datang pada 1992 ketika Linus beralih menggunakan <strong>GNU General Public License
+              (GPL)</strong>, transformasi yang menjadi momentum penting — membuka pintu bagi siapa saja untuk
+            memanfaatkan, mengadaptasi, dan menyebarkan Linux tanpa batasan lisensi yang ketat.
+          </p>
+
+          <h3>Fase Pertumbuhan Awal (1991-1999)</h3>
+          <p>
+            Keputusan GPL membuka jalan bagi ribuan pengembang global untuk turut serta dalam perjalanan kernel Linux.
+            Era 1993 menjadi titik balik di mana distro-distro Linux komprehensif mulai beroperasi, contohnya <strong>Slackware</strong> dan <strong>Debian</strong>.
+            Kemudian tahun 1994 hadir dengan pendirian <strong>Red Hat</strong>, organisasi yang membawa Linux ke segmen bisnis enterprise.
+          </p>
+
+          <h3>Masa Kini (2000 hingga Sekarang)</h3>
+          <p>
+            Dekade 2000 membawa Linux ke posisi dominan dalam ekosistem server dan cloud computing.
+            Pada 2000, IBM mengalokasikan investasi 1 miliar dollar untuk mempercepat ekspansi Linux di pasar enterprise.
+            Lompatan signifikan terjadi 2004 dengan kemunculan <strong>Ubuntu</strong> dari Canonical, distro yang merevolusi aksesibilitas Linux untuk pengguna consumer.
+            Tahun 2008 menandai era baru ketika Google memperkenalkan
+            <strong>Android</strong> — OS mobile yang memanfaatkan kernel Linux dan kini menguasai lebih dari 70% pangsa pasar smartphone worldwide.
+          </p>
+          <p>
+            Pada tahun 2024, kernel Linux versi 6.x telah memiliki lebih dari 30 juta baris kode
+            dengan kontribusi dari ribuan developer di seluruh dunia, menjadikannya salah satu
+            proyek kolaborasi perangkat lunak terbesar dalam sejarah.
+          </p>
+        </div>
+
+        <!-- Section 2: Distribusi -->
+        <div class="section-block reveal" id="distribusi">
+          <h2>Distribusi Linux</h2>
+          <p>
+            Istilah <strong>Distribusi Linux</strong> merujuk pada sistem operasi komprehensif yang mengintegrasikan kernel Linux
+            dengan software GNU, perangkat manajemen paket, lingkungan desktop, dan berbagai aplikasi tambahan.
+            Setiap distribusi memiliki orientasi unik, target user yang spesifik, dan ekosistem package yang berbeda-beda.
+          </p>
+
+          <div class="distro-grid">
+            <div class="distro-card">
+              <h3>Ubuntu</h3>
+              <p>Distribusi paling populer untuk desktop. Berbasis Debian, dikembangkan oleh Canonical. Terkenal dengan
+                kemudahan penggunaan dan dukungan komunitas yang besar.</p>
+              <span class="distro-tag">Desktop Friendly</span>
+            </div>
+            <div class="distro-card">
+              <h3>Fedora</h3>
+              <p>Disponsori oleh Red Hat, Fedora menjadi testbed untuk teknologi terbaru. Menggunakan sistem paket RPM
+                dan menawarkan fitur-fitur cutting-edge.</p>
+              <span class="distro-tag">Cutting Edge</span>
+            </div>
+            <div class="distro-card">
+              <h3>Arch Linux</h3>
+              <p>Distribusi rolling-release yang mengutamakan kesederhanaan dan kontrol penuh pengguna. Filosofi KISS
+                (Keep It Simple, Stupid) dan dokumentasi wiki yang legendaris.</p>
+              <span class="distro-tag">Advanced Users</span>
+            </div>
+            <div class="distro-card">
+              <h3>Debian</h3>
+              <p>Salah satu distribusi tertua dan paling stabil. Menjadi basis dari banyak distro lain termasuk Ubuntu.
+                Dikenal karena komitmennya pada perangkat lunak bebas.</p>
+              <span class="distro-tag">Stabil dan Andal</span>
+            </div>
+            <div class="distro-card">
+              <h3>NixOS</h3>
+              <p>Distribusi independen berbasis manajer paket Nix. Mengusung konfigurasi sistem secara deklaratif,
+                atomic upgrades, serta rollback instan yang sepenuhnya reproduktif.</p>
+              <span class="distro-tag">Declarative &amp; Immutable</span>
+            </div>
+          </div>
+
+          <h3>Lingkungan Desktop &amp; Window Manager</h3>
+          <p>
+            Salah satu keunggulan kompetitif Linux terletak pada fleksibilitas pemilihan desktop environment atau window manager.
+            Di antara environment paling terkenal adalah <strong>GNOME</strong> (interface modern dan user-centric),
+            <strong>KDE Plasma</strong> (powerful dengan customization mendalam), dan <strong>XFCE</strong>
+            (ringan dan optimal untuk resource terbatas).
+          </p>
+          <p>
+            Ekosistem Wayland kontemporer telah mendorong adopsi compositors dinamis canggih seperti <strong>Hyprland</strong> (menyajikan animasi smooth, visual effects sophisticated, dan personalisasi tinggi) serta <strong>Niri</strong> (compositor Wayland inovatif dengan konsep tiling scrollable yang menampilkan windows dalam satu jalur horizontal kontinu).
+          </p>
+        </div>
+
+        <!-- Section 3: Open Source -->
+        <div class="section-block reveal" id="open-source">
+          <h2>Filosofi Open Source</h2>
+          <div class="media-layout">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Open_Source_Initiative.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
+              alt="Logo Open Source Initiative (OSI), simbol gerakan perangkat lunak open source" class="inline-img" />
+            <div class="media-copy">
+              <p>
+                Perjalanan Linux tidak dapat dipisahkan dari gerakan <strong>free software</strong>
+                (perangkat lunak tanpa lisensi pembayaran) dan <strong>open source</strong>. Gerakan ini dimulai oleh
+                <strong>Richard Stallman</strong> di tahun 1983 ketika ia mengundang <strong>GNU Project</strong>,
+                inisiatif besar untuk membangun sistem operasi yang compatible dengan Unix dan sepenuhnya terdiri dari software bebas.
+              </p>
+              <p>
+                Perkembangan signifikan terjadi 1985 ketika Stallman mendirikan <strong>Free Software Foundation (FSF)</strong>
+                dan merumuskan <strong>GNU General Public License (GPL)</strong>, framework lisensi yang menjamin empat hak fundamental:
+              </p>
+
+              <ol class="license-list">
+                <li><strong>Hak Pertama</strong> — Kebebasan menjalankan software untuk maksud apapun.</li>
+                <li><strong>Hak Kedua</strong> — Kebebasan mengkaji dan memodifikasi kode program.</li>
+                <li><strong>Hak Ketiga</strong> — Kebebasan membagikan copy kepada pihak lain.</li>
+                <li><strong>Hak Keempat</strong> — Kebebasan mendistribusikan versi hasil modifikasi.</li>
+              </ol>
+            </div>
+          </div>
+
+          <p>
+            Terminologi <strong>"open source"</strong> sendiri diciptakan belakangan, tepatnya 1998 melalui Christine Peterson,
+            dan dipopulerkan oleh organisasi <strong>Open Source Initiative (OSI)</strong>.
+            Meskipun keduanya menekankan transparansi kode, "free software" mengutamakan kebebasan etis, sementara "open source"
+            lebih fokus pada keuntungan praktis dari model development terbuka — seperti peningkatan security via transparency, akselerasi inovasi, dan kolaborasi lintas negara.
+          </p>
+
+          <h3>Dampak Transformatif Global</h3>
+          <p>
+            Paradigma open source yang diawali Linux telah mengubah landscape industri tech secara fundamental. Saat ini,
+            tech giants seperti Google, Microsoft, Meta, dan Amazon aktif berkontribusi pada ekosistem open source. Platforma seperti <strong>GitHub</strong> menampung
+            lebih dari 200 juta public repositories, dan Linux Foundation mengelola lebih dari 700 projects open source termasuk Kubernetes, Node.js, dan RISC-V.
+          </p>
+        </div>
+
+        <!-- Section 4: Fakta Menarik -->
+        <div class="section-block reveal" id="fakta">
+          <h2>Fakta Menarik</h2>
+          <ul class="fun-facts">
+            <li>
+              <span class="fact-icon">1</span>
+              <span>Lebih dari <strong>96,3%</strong> dari satu juta server teratas di dunia menjalankan Linux, termasuk
+                server Google, Amazon, Facebook, dan Wikipedia.</span>
+            </li>
+            <li>
+              <span class="fact-icon">2</span>
+              <span><strong>Android</strong>, sistem operasi mobile paling populer di dunia dengan 3+ miliar perangkat
+                aktif, dibangun di atas kernel Linux.</span>
+            </li>
+            <li>
+              <span class="fact-icon">3</span>
+              <span>Seluruh <strong>500 superkomputer tercepat</strong> di dunia (daftar TOP500) menggunakan Linux —
+                100% sejak November 2017.</span>
+            </li>
+            <li>
+              <span class="fact-icon">4</span>
+              <span>NASA menggunakan Linux di <strong>International Space Station (ISS)</strong>, dan helikopter Mars
+                <strong>Ingenuity</strong> juga menjalankan Linux.</span>
+            </li>
+            <li>
+              <span class="fact-icon">5</span>
+              <span>Maskot Linux, <strong>Tux</strong> si penguin, diciptakan oleh Larry Ewing pada tahun 1996
+                menggunakan GIMP — software open source!</span>
+            </li>
+            <li>
+              <span class="fact-icon">6</span>
+              <span>Kernel Linux versi 6.x memiliki lebih dari <strong>30 juta baris kode</strong> dengan kontribusi
+                dari 15.000+ developer dari 1.500+ perusahaan.</span>
+            </li>
+            <li>
+              <span class="fact-icon">7</span>
+              <span>Jika kernel Linux dikembangkan secara tradisional, biayanya diperkirakan mencapai <strong>14,4
+                  miliar dolar AS</strong> (estimasi Linux Foundation).</span>
+            </li>
+          </ul>
+        </div>
+
+      </article>
+    </div>
+
+    <!-- ===== ASIDE (sidebar) ===== -->
+    <aside>
+      <!-- Wikipedia-style info-box -->
+      <div class="infobox">
+        <div class="infobox-header">Linux</div>
+        <div class="infobox-image">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Tux.svg/250px-Tux.svg.png"
+            alt="Tux, maskot resmi Linux — penguin hitam-putih dengan paruh kuning" />
+          <span class="caption">Tux, maskot Linux</span>
+        </div>
+        <table>
+          <tr>
+            <th>Pengembang</th>
+            <td><a href="https://id.wikipedia.org/wiki/Linus_Torvalds" target="_blank" rel="noopener">Linus Torvalds</a>
+              & komunitas</td>
+          </tr>
+          <tr>
+            <th>Rilis Pertama</th>
+            <td>17 September 1991</td>
+          </tr>
+          <tr>
+            <th>Tipe</th>
+            <td>Sistem operasi bertipe Unix</td>
+          </tr>
+          <tr>
+            <th>Kernel</th>
+            <td>Monolithic (Linux kernel)</td>
+          </tr>
+          <tr>
+            <th>Bahasa</th>
+            <td>C, Assembly, Rust</td>
+          </tr>
+          <tr>
+            <th>Lisensi</th>
+            <td>GPL-2.0-only</td>
+          </tr>
+          <tr>
+            <th>Website</th>
+            <td><a href="https://kernel.org" target="_blank" rel="noopener">kernel.org</a></td>
+          </tr>
+          <tr>
+            <th>Repositori</th>
+            <td><a href="https://git.kernel.org" target="_blank" rel="noopener">git.kernel.org</a></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Profile card -->
+      <div class="sidebar-profile">
+        <h3>Tentang Penulis</h3>
+        <p class="role">Tech Enthusiast & Writer</p>
+        <a href="https://www.dicoding.com/users/haksya/academies" target="_blank" rel="noopener" class="profile-link">
+          Profil Dicoding
+        </a>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <p class="footer-brand">Linux<span>Wiki</span></p>
+          <p class="footer-copy">&copy; 2026 LinuxWiki. Dibuat untuk submission Dicoding.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#sejarah">Sejarah</a></li>
+          <li><a href="#distribusi">Distribusi</a></li>
+          <li><a href="#open-source">Open Source</a></li>
+          <li><a href="#fakta">Fakta</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="scripts/script.js"></script>
+
+</body>
+
+</html>

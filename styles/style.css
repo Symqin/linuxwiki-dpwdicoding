@@ -1,0 +1,777 @@
+/* ============================================
+   LINUXWIKI — Linux & Open Source Wiki
+   Wikipedia-style Stylesheet
+   ============================================ */
+
+/* ---------- Google Font ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  /* Wikipedia-inspired light palette */
+  --clr-bg: #f8f9fa;
+  --clr-surface: #ffffff;
+  --clr-surface-alt: #f1f3f5;
+  --clr-border: #a2a9b1;
+  --clr-border-light: #c8ccd1;
+  --clr-link: #0645ad;
+  --clr-link-visited: #0b0080;
+  --clr-link-hover: #0366d6;
+  --clr-text: #202122;
+  --clr-text-muted: #54595d;
+  --clr-heading: #1a1a1a;
+  --clr-infobox-bg: #f8f9fa;
+  --clr-infobox-head: #b8c7d9;
+  --clr-toc-bg: #f8f9fa;
+  --clr-accent: #3366cc;
+  --clr-accent-soft: rgba(51, 102, 204, .08);
+  --clr-section-line: #a7d7f9;
+  --clr-tag-bg: #eaf3fb;
+  --clr-tag-border: #a3c8e8;
+  --clr-code-bg: #f4f4f4;
+
+  /* Typography — Poppins only */
+  --ff-heading: 'Poppins', -apple-system, 'Segoe UI', sans-serif;
+  --ff-body: 'Poppins', -apple-system, 'Segoe UI', sans-serif;
+  --ff-mono: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+
+  /* Spacing & layout */
+  --max-width: 1120px;
+  --gap: 1.5rem;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --transition: .25s ease;
+}
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--ff-body);
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--clr-link);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:visited {
+  color: var(--clr-link-visited);
+}
+
+a:hover {
+  color: var(--clr-link-hover);
+  text-decoration: underline;
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--ff-heading);
+  color: var(--clr-heading);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.1rem);
+  font-weight: 600;
+  border-bottom: 1px solid var(--clr-border);
+  padding-bottom: .35rem;
+  margin-bottom: .3rem;
+}
+
+h2 {
+  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  font-weight: 600;
+  border-bottom: 1px solid var(--clr-section-line);
+  padding-bottom: .25rem;
+  margin-top: 1.6rem;
+  margin-bottom: .8rem;
+}
+
+h3 {
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  font-weight: 600;
+  margin-top: 1.2rem;
+  margin-bottom: .5rem;
+}
+
+h4 {
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+p {
+  margin-bottom: .8rem;
+  color: var(--clr-text);
+  font-size: .9rem;
+}
+
+article p {
+  text-align: justify;
+}
+
+.quote-block {
+  border-left: 3px solid #a7d7f9;
+  padding: .5rem 1rem;
+  margin: 1rem 0;
+  background: #f8f9fa;
+  font-style: italic;
+  color: #54595d;
+}
+
+/* ---------- Utility ---------- */
+.container {
+  width: min(var(--max-width), 94%);
+  margin-inline: auto;
+}
+
+/* ============================================
+   HEADER & NAVIGATION
+   ============================================ */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border-light);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  transition: background var(--transition);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .7rem 0;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: var(--ff-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--clr-heading);
+  letter-spacing: .01em;
+}
+
+.nav-brand:visited {
+  color: var(--clr-heading);
+}
+
+.nav-brand:hover {
+  text-decoration: none;
+  color: var(--clr-accent);
+}
+
+.nav-brand .brand-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  position: relative;
+  padding-bottom: 4px;
+  text-decoration: none;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--clr-accent);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--clr-accent);
+  text-decoration: none;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:visited {
+  color: var(--clr-text-muted);
+}
+
+/* Mobile hamburger button */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--clr-text);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* ============================================
+   WIKI TITLE HEADER (replaces hero)
+   ============================================ */
+.wiki-title-header {
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border-light);
+  padding: 1.5rem 0 .8rem;
+}
+
+.wiki-title-header p.wiki-subtitle {
+  font-size: .88rem;
+  color: var(--clr-text-muted);
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+/* ============================================
+   MAIN — flex wrapper for article + aside
+   ============================================ */
+main {
+  display: flex;
+  gap: var(--gap);
+  padding: 1.5rem 0 3rem;
+  align-items: flex-start;
+}
+
+/* ---------- #content wrapper (holds article) ---------- */
+#content {
+  flex: 3;
+  min-width: 0;
+}
+
+/* Section blocks */
+.section-block {
+  margin-bottom: 1.5rem;
+}
+
+.section-block img {
+  border: 1px solid var(--clr-border-light);
+  border-radius: var(--radius);
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.media-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.media-copy {
+  flex: 1 1 320px;
+}
+
+.license-list {
+  padding-left: 1.5rem;
+  margin: .8rem 0 0;
+  font-size: .88rem;
+  line-height: 2;
+}
+
+.section-block img.inline-img {
+  width: min(100%, 220px);
+  max-width: 220px;
+  margin: 0;
+  border-radius: var(--radius);
+  height: auto;
+  flex: 0 0 220px;
+}
+
+/* ---------- Table of Contents ---------- */
+.toc {
+  background: var(--clr-toc-bg);
+  border: 1px solid var(--clr-border-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.4rem;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  min-width: 260px;
+}
+
+.toc-title {
+  font-family: var(--ff-heading);
+  font-size: .9rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toc ol {
+  padding-left: 1.4rem;
+  margin: 0;
+}
+
+.toc ol li {
+  font-size: .85rem;
+  line-height: 1.8;
+}
+
+.toc ol li a {
+  text-decoration: none;
+}
+
+.toc ol li a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Distro Cards Grid ---------- */
+.distro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.distro-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border-light);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.distro-card:hover {
+  border-color: var(--clr-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.distro-card h3 {
+  margin-top: 0;
+  margin-bottom: .3rem;
+  font-size: .95rem;
+  font-family: var(--ff-heading);
+}
+
+.distro-card p {
+  font-size: .84rem;
+  color: var(--clr-text-muted);
+  margin-bottom: .5rem;
+}
+
+.distro-card .distro-tag {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--clr-accent);
+  background: var(--clr-tag-bg);
+  border: 1px solid var(--clr-tag-border);
+  padding: .15rem .5rem;
+  border-radius: var(--radius);
+}
+
+/* ---------- Fun Facts List ---------- */
+.fun-facts {
+  list-style: none;
+  margin-top: .8rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.fun-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  font-size: .88rem;
+  color: var(--clr-text);
+  padding: .6rem .8rem;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border-light);
+  border-radius: var(--radius);
+  transition: background var(--transition);
+}
+
+.fun-facts li:hover {
+  background: var(--clr-accent-soft);
+}
+
+.fun-facts li .fact-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--clr-accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  font-weight: 700;
+  margin-top: .15rem;
+}
+
+/* ============================================
+   ASIDE (sidebar) — Wikipedia Info-box
+   ============================================ */
+aside {
+  flex: 0 0 280px;
+  min-width: 240px;
+}
+
+.infobox {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: sticky;
+  top: 70px;
+  font-size: .84rem;
+}
+
+.infobox-header {
+  background: var(--clr-infobox-head);
+  padding: .6rem;
+  text-align: center;
+  font-family: var(--ff-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--clr-heading);
+}
+
+.infobox-image {
+  text-align: center;
+  padding: 1rem;
+  background: var(--clr-infobox-bg);
+}
+
+.infobox-image img {
+  width: 130px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.infobox-image .caption {
+  display: block;
+  font-size: .75rem;
+  color: var(--clr-text-muted);
+  margin-top: .4rem;
+  font-style: italic;
+}
+
+.infobox table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.infobox table th,
+.infobox table td {
+  padding: .45rem .7rem;
+  border-top: 1px solid var(--clr-border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+.infobox table th {
+  background: var(--clr-infobox-bg);
+  font-weight: 600;
+  color: var(--clr-text);
+  width: 40%;
+  font-size: .8rem;
+}
+
+.infobox table td {
+  color: var(--clr-text-muted);
+  font-size: .82rem;
+}
+
+.infobox table td a {
+  font-size: .82rem;
+}
+
+/* Sidebar — Dicoding profile card below infobox */
+.sidebar-profile {
+  margin-top: 1rem;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border-light);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+}
+
+.sidebar-profile h3 {
+  font-family: var(--ff-heading);
+  font-size: .9rem;
+  margin-bottom: .3rem;
+}
+
+.sidebar-profile .role {
+  font-size: .76rem;
+  color: var(--clr-text-muted);
+  margin-bottom: .6rem;
+}
+
+.sidebar-profile .profile-link {
+  display: inline-block;
+  font-size: .8rem;
+  padding: .35rem .9rem;
+  border: 1px solid var(--clr-accent);
+  border-radius: var(--radius);
+  color: var(--clr-accent);
+  transition: all var(--transition);
+  font-weight: 500;
+}
+
+.sidebar-profile .profile-link:hover {
+  background: var(--clr-accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  background: var(--clr-surface);
+  border-top: 1px solid var(--clr-border-light);
+  padding: 1.5rem 0;
+  margin-top: 1rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-brand {
+  font-family: var(--ff-heading);
+  font-size: 1rem;
+  color: var(--clr-heading);
+  font-weight: 700;
+}
+
+.footer-brand span {
+  color: var(--clr-accent);
+}
+
+.footer-copy {
+  font-size: .76rem;
+  color: var(--clr-text-muted);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+}
+
+.footer-links a {
+  font-size: .78rem;
+  color: var(--clr-text-muted);
+}
+
+.footer-links a:hover {
+  color: var(--clr-accent);
+}
+
+/* ============================================
+   SCROLL ANIMATIONS (subtle wiki-style)
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   MEDIA QUERIES — Responsive
+   ============================================ */
+
+/* Tablet */
+@media screen and (max-width: 992px) {
+  main {
+    flex-direction: column;
+  }
+
+  aside {
+    flex: none;
+    width: 100%;
+    order: -1;
+  }
+
+  .infobox {
+    position: static;
+    max-width: 360px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .sidebar-profile {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .media-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-block img.inline-img {
+    margin: 0 auto 1rem;
+    width: min(100%, 260px);
+    max-width: 260px;
+    flex-basis: auto;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 640px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--clr-surface);
+    border-bottom: 1px solid var(--clr-border-light);
+    padding: 1rem 0;
+    gap: .3rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li {
+    text-align: center;
+  }
+
+  .nav-links a {
+    padding: .5rem 0;
+    display: block;
+    font-size: .9rem;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .wiki-title-header {
+    padding: 1rem 0 .5rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .toc {
+    display: block;
+    min-width: auto;
+  }
+
+  .distro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .media-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .media-copy {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .license-list {
+    padding-left: 1.2rem;
+    line-height: 1.7;
+    margin-top: .5rem;
+  }
+
+  .section-block img.inline-img {
+    display: block;
+    width: min(100%, 260px);
+    max-width: 260px;
+    margin: 0 auto 1rem;
+    flex-basis: auto;
+  }
+
+  .quote-block {
+    padding: .5rem .8rem;
+    margin: .9rem 0;
+  }
+
+  .infobox {
+    max-width: 100%;
+  }
+
+  .sidebar-profile {
+    max-width: 100%;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}
